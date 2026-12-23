@@ -1,10 +1,10 @@
 # Introduction
 
-## PND mujoco
+## Xbotics MuJoCo
 
-`pnd_mujoco` is a simulator developed based on `pnd_sdk_python` and `mujoco`. Users can easily integrate the control programs developed with `pnd_sdk_python` and `pnd_ros2` into this simulator, enabling a seamless transition from simulation to physical development. The repository with a structure as follows:
+`xbotics_mujoco` is a simulator developed based on `xbotics_sdk_python` and `mujoco`. Users can easily integrate the control programs developed with `xbotics_sdk_python` and `xbotics_ros2` into this simulator, enabling a seamless transition from simulation to physical development. The repository with a structure as follows:
 
-![PND_API](./PND_API.png)
+![Xbotics SDK architecture](./PND_API.png)
 
 <div align="center">
 
@@ -17,16 +17,16 @@
 ![Updated At](https://img.shields.io/badge/Updated_At-April-64748B?style=flat-square)
 ![Version](https://img.shields.io/badge/Version-1.3.1-2563EB?style=flat-square)
 [![License](https://img.shields.io/badge/License-BSD--3--Clause-059669?style=flat-square)](https://opensource.org/licenses/BSD-3-Clause)
-[![Issues](https://img.shields.io/badge/issues-open-EF4444?style=flat-square)](https://github.com/pndbotics/pnd_mujoco/issues)
+[![Issues](https://img.shields.io/badge/issues-open-EF4444?style=flat-square)](https://github.com/XboticsTech/xbotics_mujoco/issues)
 
 </div>
 
 ## Directory Structure
-- `simulate_python`: Simulator implemented based on `pnd_sdk_python` and mujoco 
-- `pnd_robots`: MJCF description files for robots supported by `pnd_sdk_python`
+- `simulate_python`: Simulator implemented based on `xbotics_sdk_python` and mujoco
+- `pnd_robots`: MJCF description files for robots supported by `xbotics_sdk_python`
 - `example`: Example programs
 
-## Supported `pnd_sdk_python` Messages:
+## Supported `xbotics_sdk_python` Messages:
 **Current version only supports low-level development, mainly used for sim to real verification of controller**
 - `LowCmd`: Motor control commands
 - `LowState`: Motor state information
@@ -35,12 +35,12 @@
 
 ## Python Simulator Installation (`simulate_python`)
 
-#### 1. Install pnd_sdk_python
+#### 1. Install xbotics_sdk_python
 ```bash
 cd ~
 sudo apt install python3-pip
-git clone https://github.com/pndbotics/pnd_sdk_python.git
-cd pnd_sdk_python
+git clone https://github.com/XboticsTech/xbotics_sdk_python.git
+cd xbotics_sdk_python
 pip3 install -e .
 ```
 
@@ -87,7 +87,7 @@ DOMAIN_ID = 1 # Domain id
 
 INTERFACE = "lo" # Interface 
 
-USE_JOYSTICK = 1 # Simulate PND WirelessController using a gamepad
+USE_JOYSTICK = 1 # Simulate Xbotics WirelessController using a gamepad
 JOYSTICK_TYPE = "xbox" # support "xbox" and "switch" gamepad layout
 JOYSTICK_DEVICE = 0 # Joystick number
 
@@ -116,10 +116,10 @@ The example folder contains simple examples of using different interfaces to mak
 
 | Folder   | Description                            |
 | -------- | -------------------------------------- |
-| `python` | Python examples using `pnd_sdk_python` |
-| `ros2`   | ROS2 examples using `pnd_ros2`         |
+| `python` | Python examples using `xbotics_sdk_python` |
+| `ros2`   | ROS2 examples using `xbotics_ros2`         |
 
-#### pnd_sdk_python
+#### xbotics_sdk_python
 
 1. Install
 ```bash
@@ -128,25 +128,25 @@ sudo apt install libyaml-cpp-dev libspdlog-dev libboost-all-dev libglfw3-dev pyt
 
 # Install Python SDK
 cd ~
-git clone https://github.com/pndbotics/pnd_sdk_python.git
-cd pnd_sdk_python
+git clone https://github.com/XboticsTech/xbotics_sdk_python.git
+cd xbotics_sdk_python
 sudo pip3 install -e .
 ```
 
 2. Run
 ```bash
-cd ~/pnd_sdk_python/example/low_level/adam_lite
+cd ~/xbotics_sdk_python/example/low_level/adam_lite
 python3 adam_lite_low_level_example.py  enp59s0
 ```
 
-#### pnd_ros2
+#### xbotics_ros2
 
 1. Source
 
 ```bash
-# Download & build pnd_ros2
-git clone https://github.com/pndbotics/pnd_ros2.git
-cd pnd_ros2
+# Download & build xbotics_ros2
+git clone https://github.com/XboticsTech/xbotics_ros2.git
+cd xbotics_ros2
 colcon build
 source install/setup.bash
 ```
@@ -157,7 +157,7 @@ DDS is used by default. To switch to ROS2:
 Open the configuration file `config.py`
 ```bash
 cd ~
-xdg-open ~/pnd_mujoco/simulate_python/config.py
+xdg-open ~/xbotics_mujoco/simulate_python/config.py
 ```
 Set the SDK type to ROS2:
 ```bash
@@ -167,28 +167,28 @@ SDK_TYPE="ROS2"
 3. Run
 
 ```bash
-cd ~/pnd_sdk_python/example/low_level/adam_lite # Robot name, "adam_u", "adam_lite", "adam_pro" , "adam_sp"
+cd ~/xbotics_sdk_python/example/low_level/adam_lite # Robot name, "adam_u", "adam_lite", "adam_pro" , "adam_sp"
 python3 adam_lite_low_level_example.py  enp59s0 # Robot name, "adam_u", "adam_lite", "adam_pro" , "adam_sp", replace enp59s0 with the actual wired network interface name
 ```
 
-#### pnd_sdk_cpp
+#### xbotics_sdk_cpp
 
 1. Install
 
-To build your own application with the SDK, you can install the pnd_sdk_cpp to your system directory:
+To build your own application with the SDK, you can install the xbotics_sdk_cpp to your system directory:
 
 ```bash
-cd ~/pnd_sdk_cpp
+cd ~/xbotics_sdk_cpp
 mkdir build
 cd build
 cmake .. 
 sudo make install
 ```
 
-Or install pnd_sdk_cpp to a specified directory:
+Or install xbotics_sdk_cpp to a specified directory:
 
 ```bash
-cd ~/pnd_sdk_cpp
+cd ~/xbotics_sdk_cpp
 mkdir build
 cd build
 cmake .. -DCMAKE_INSTALL_PREFIX=/opt/pndbotics_robotics
@@ -208,7 +208,7 @@ sudo make install
 ip a
 
 # Run the control example (replace enp59s0 with the wired network interface name)
-cd ~/pnd_sdk_cpp/build/bin
+cd ~/xbotics_sdk_cpp/build/bin
 sudo ./lite_ankle_swing_example enp3s0
 ```
 
@@ -229,13 +229,13 @@ else:
     ChannelFactoryInitialize(1, sys.argv[1])   # real robot
 ```
 
-### Supported PND SDK Messages
+### Supported Xbotics SDK Messages
 
 - `LowCmd` — motor control command
 - `LowState` — motor state feedback
 
 ### Message (DDS IDL) Type
-The PND Adam-U robot model uses the `adam_u idl` for low-level communication.
+The Xbotics Adam-U robot model uses the `adam_u idl` for low-level communication.
 
 ## 📄 License
 
@@ -243,23 +243,23 @@ The PND Adam-U robot model uses the `adam_u idl` for low-level communication.
 
 ## 📖 Reference
 
-- [pnd_sdk_python](https://github.com/pndbotics/pnd_sdk_python)
-  - [pnd_ros2](https://github.com/pndbotics/pnd_ros2)
-  - [PND wiki](https://wiki.pndbotics.com/half_robot/pnd_adam_u_sdk/)
+- [xbotics_sdk_python](https://github.com/XboticsTech/xbotics_sdk_python)
+  - [xbotics_ros2](https://github.com/XboticsTech/xbotics_ros2)
+  - [Xbotics wiki](https://wiki.pndbotics.com/half_robot/pnd_adam_u_sdk/)
 - [mujoco doc](https://mujoco.readthedocs.io/en/stable/overview.html)
 
 ## 🙏 Acknowledgement
 - MuJoCo physics engine
 - ROS2 community
 - DDS community
-- PNDbotics SDK ecosystem
+- Xbotics SDK ecosystem
 
 ## 📞 Contact
 
 - Email: info@pndbotics.com
 - Wiki: https://wiki.pndbotics.com  
-- SDK: https://github.com/pndbotics/pnd_sdk_python  
-- Issues: https://github.com/pndbotics/pnd_mujoco/issues
+- SDK: https://github.com/XboticsTech/xbotics_sdk_python
+- Issues: https://github.com/XboticsTech/xbotics_mujoco/issues
 
 ## 📜 Version Log
 
@@ -278,8 +278,8 @@ The PND Adam-U robot model uses the `adam_u idl` for low-level communication.
 
 <div align="center">
 
-[![Website](https://img.shields.io/badge/Website-PNDbotics-black?)](https://www.pndbotics.com)
-[![Twitter](https://img.shields.io/badge/Twitter-@PNDbotics-1DA1F2?logo=twitter&logoColor=white)](https://x.com/PNDbotics)
+[![Website](https://img.shields.io/badge/Website-Xbotics-black?)](https://www.pndbotics.com)
+[![Twitter](https://img.shields.io/badge/X-Follow-1DA1F2?logo=twitter&logoColor=white)](https://x.com/PNDbotics)
 [![YouTube](https://img.shields.io/badge/YouTube-ff0000?style=flat&logo=youtube&logoColor=white)](https://www.youtube.com/@PNDbotics)
 [![Bilibili](https://img.shields.io/badge/-bilibili-ff69b4?style=flat&labelColor=ff69b4&logo=bilibili&logoColor=white)](https://space.bilibili.com/303744535)
 
